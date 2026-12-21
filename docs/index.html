@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Free, local-first study tools for students."><title>StudyKit — Student AI Toolkit</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside>
+  <div class="brand"><span class="mark">S</span><div>StudyKit<small>Student AI Toolkit</small></div></div>
+  <nav aria-label="Study tools">
+    <button class="nav active" data-page="tutor" aria-current="page">✦ &nbsp; Study assistant</button>
+    <button class="nav" data-page="cards">▤ &nbsp; Flashcards</button>
+    <button class="nav" data-page="research">⌕ &nbsp; Research finder</button>
+    <button class="nav" data-page="focus">◷ &nbsp; Focus timer</button>
+    <button class="nav" data-page="directory">↗ &nbsp; Free tools</button>
+  </nav>
+  <div class="sidefoot">No account required for study tools.<br><span>Open source · MIT</span></div>
+</aside>
+<main id="main">
+  <header><div><span class="eyebrow">YOUR STUDY WORKSPACE</span><h1 id="title">Study assistant</h1><p id="subtitle">Create a structured study prompt, or get help from an optional AI model.</p></div><div class="status"><i></i><span id="connection">Local study tools ready</span></div></header>
+  <section id="tutor" class="page">
+    <div class="columns">
+      <article class="panel">
+        <h2>What are you studying?</h2>
+        <form id="prompt-form">
+          <label for="mode">Study task</label><select id="mode"><option value="explain">Explain a concept</option><option value="quiz">Practice quiz</option><option value="plan">Study plan</option><option value="review">Review my notes</option></select>
+          <label for="topic">Topic</label><input id="topic" maxlength="200" required placeholder="e.g. Convolutional neural networks">
+          <label for="notes">Your notes <span class="muted">(optional)</span></label><textarea id="notes" rows="6" maxlength="5000" placeholder="Paste non-sensitive context, or describe what you struggle with."></textarea>
+          <button class="primary" type="submit">Build study prompt</button>
+        </form>
+      </article>
+      <article class="panel">
+        <h2>Study prompt</h2><p class="muted">Copy into any AI assistant, even without an API key.</p><textarea id="prompt" rows="10" readonly placeholder="Your structured prompt will appear here." aria-label="Generated prompt"></textarea>
+        <div class="actions"><button id="copy" disabled>Copy prompt</button><button class="primary" id="ask" disabled>Ask free AI model</button></div>
+        <p class="fine" id="ai-info">Checking optional local AI connection…</p>
+      </article>
+    </div>
+    <article class="panel response"><h2>AI response</h2><p class="muted">Check important answers against your course materials. AI can make mistakes.</p><pre id="answer" aria-live="polite">No response yet.</pre></article>
+  </section>
+  <section id="cards" class="page" hidden>
+    <div class="columns"><article class="panel"><h2>Create a deck</h2><p class="muted">One card per line, with a space-slash-space between question and answer.</p><textarea id="card-input" rows="9" aria-label="Flashcard entries" placeholder="What is a CNN? / A convolutional neural network"></textarea><div class="actions"><button id="sample">Load example</button><button class="primary" id="save-cards">Create deck</button></div><p class="fine" id="card-status" aria-live="polite"></p></article>
+    <article class="panel"><div class="cardhead"><h2>Practice</h2><span id="card-count" class="muted">0 cards</span></div><button class="flip-card" id="flip" disabled><span id="card-face">Create a deck to begin.</span><small id="flip-hint">Click to reveal answer</small></button><div class="actions"><button id="prev" disabled>Previous</button><button id="next" disabled>Next card</button><button id="clear-cards">Clear deck</button></div></article></div>
+  </section>
+  <section id="research" class="page" hidden>
+    <article class="panel"><h2>Find research sources</h2><p class="muted">Search trusted discovery platforms directly. Results may include paywalled papers or preprints; verify publication details.</p><form id="research-form" class="search"><label class="sr-only" for="research-query">Research topic</label><input id="research-query" required maxlength="300" placeholder="e.g. plant leaf disease detection using CNN"><button class="primary">Find sources</button></form></article><div id="research-results" class="grid" aria-live="polite"></div>
+  </section>
+  <section id="focus" class="page" hidden>
+    <article class="panel timer-panel"><h2>Focus session</h2><p class="muted">Choose a session, remove distractions, and work on one task.</p><div class="actions timer-options"><button data-min="25" aria-pressed="true">25 min focus</button><button data-min="5" aria-pressed="false">5 min break</button><button data-min="50" aria-pressed="false">50 min focus</button></div><div id="timer" class="timer" role="timer">25:00</div><div class="actions"><button id="start-timer" class="primary">Start</button><button id="reset-timer">Reset</button></div><p id="timer-status" class="fine" aria-live="polite">Ready</p></article>
+  </section>
+  <section id="directory" class="page" hidden>
+    <article class="panel"><h2>Explore learning resources</h2><p class="muted">External services have their own terms, regional availability and limits. No guaranteed paid-plan discounts.</p><label for="tool-filter">Category</label><select id="tool-filter"><option>All</option><option>AI</option><option>Developer</option><option>Research</option></select></article><div id="tool-list" class="grid"></div>
+  </section>
+  <footer>StudyKit v0.1 · Your notes stay in your browser unless you explicitly request AI. Flashcards may persist on this device.</footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+</div>
+<script type="module" src="./app.mjs"></script>
+</body></html>
